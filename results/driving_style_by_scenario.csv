@@ -1,0 +1,11 @@
+scenario,metric,mean,ci95
+Low volume (A),mean_speed,68.3613,0.863
+Low volume (A),speed_std,13.1084,0.3444
+Low volume (A),mean_abs_accel,1.8902,0.6287
+Low volume (A),brake_rate,0.0205,0.003
+Low volume (A),lane_offset_std,0.3498,0.0161
+High volume (C),mean_speed,66.9704,0.7154
+High volume (C),speed_std,12.3307,0.3276
+High volume (C),mean_abs_accel,1.0404,0.4507
+High volume (C),brake_rate,0.0175,0.0032
+High volume (C),lane_offset_std,0.3456,0.014

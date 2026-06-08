@@ -1,0 +1,19 @@
+metric,segment,n_drivers,mean,ci95
+Pupil diameter (mm),Main expressway,63,3.7725,0.103
+Pupil diameter (mm),Merging lane,60,3.9075,0.105
+Pupil diameter (mm),Toll plaza,66,4.0838,0.1054
+ICA,Main expressway,63,0.1019,0.0075
+ICA,Merging lane,60,0.1007,0.0076
+ICA,Toll plaza,66,0.1058,0.0078
+Fixation duration (ms),Main expressway,63,383.0622,43.9268
+Fixation duration (ms),Merging lane,60,319.5644,27.3608
+Fixation duration (ms),Toll plaza,66,338.0808,28.6075
+Saccade avg velocity,Main expressway,63,103.8917,5.1275
+Saccade avg velocity,Merging lane,60,106.2645,4.2936
+Saccade avg velocity,Toll plaza,66,107.1273,3.1833
+Saccade peak velocity,Main expressway,63,152.1975,8.7391
+Saccade peak velocity,Merging lane,60,157.3978,6.9959
+Saccade peak velocity,Toll plaza,66,160.3032,5.973
+Saccade amplitude,Main expressway,63,4.2255,0.4519
+Saccade amplitude,Merging lane,60,4.5479,0.4166
+Saccade amplitude,Toll plaza,66,4.6171,0.3547
