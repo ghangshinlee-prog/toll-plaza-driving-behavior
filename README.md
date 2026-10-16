@@ -1,39 +1,32 @@
 # Toll-Plaza Driving Behavior & Visual Workload
 
-A driving-simulator experiment with synchronized **eye-tracking**, examining how
-drivers' **visual / cognitive workload** and **driving behavior** change across
-road segments — the **main expressway**, a **merging / acceleration lane**, and
-the **toll plaza** — under low vs. high traffic volume.
+A driving-simulator experiment with synchronized **eye-tracking** that measures how a driver's **visual / cognitive workload** and **driving behavior** change across road segments — the **main expressway**, a **merging / acceleration lane**, and the **toll plaza** — under low vs. high traffic.
 
-Author: **Ghangshin Lee** (driving-simulator + eye-tracking study, Korea, 2023).
+The practical question for road-safety design: *does negotiating a toll plaza measurably raise driver workload and destabilize driving, compared with the open expressway?* It does — and the data shows exactly where.
 
-> Research question: *Does negotiating a toll plaza impose measurably higher
-> visual workload and alter driving behavior compared with the open expressway?*
+**Stack:** Python · pandas · SciPy (t-tests, KS tests) · NumPy · matplotlib · 2-D kernel density (gaze) · eye-tracking + telemetry processing
 
 ---
 
-## Data
-
-| Source | Size | Content |
-|---|---|---|
-| Eye-tracking events | 66 drivers · 16k fixations · 32k saccades | pupil diameter, fixation duration/location, saccade velocity & amplitude, tagged by road segment (TOI) |
-| Driving telemetry | 40 drivers · 729k samples | speed, throttle, brake, lane offset, steering vs. distance along road |
-
-Conditions: **Scenario A** (low traffic) vs **Scenario C** (high traffic);
-participants span age groups 30/40/50 and both genders.
-
----
-
-## Headline results
+## What the data shows
 
 | Finding | Evidence |
 |---|---|
-| **Toll plaza raises visual workload.** Pupil diameter is largest at the toll plaza. | 4.08 mm (toll plaza) vs 3.77 mm (expressway), *t* = 4.14, **p < 0.001** |
-| **More active visual scanning near the toll plaza.** | Higher saccade peak velocity (160 vs 152 °/s) and amplitude; shorter fixations |
-| **Gaze spreads differently by segment.** | Horizontal gaze-concentration KS test, **p < 0.001** (toll plaza vs expressway) |
-| **Drivers slow and de-stabilize at the toll plaza.** | Speed profile dips to ~45 km/h at the plaza; higher traffic lowers speed throughout |
+| **Toll plaza raises visual workload** — largest pupil diameter | 4.08 mm vs 3.77 mm on the expressway (*t* = 4.14, p < 0.001) |
+| **More active visual scanning near the plaza** | Higher saccade velocity (160 vs 152 °/s) and amplitude; shorter fixations |
+| **Gaze spreads differently by segment** | Horizontal gaze-concentration KS test, p < 0.001 |
+| **Drivers slow and destabilize at the plaza** | Speed dips to ~45 km/h; heavier traffic lowers speed throughout |
 
 Result tables: [`results/`](results/).
+
+### Data
+
+| Source | Size | Content |
+|---|---|---|
+| Eye-tracking events | 66 drivers · 16k fixations · 32k saccades | pupil diameter, fixation duration/location, saccade velocity & amplitude, tagged by road segment |
+| Driving telemetry | 40 drivers · 729k samples | speed, throttle, brake, lane offset, steering vs. distance |
+
+Conditions: **Scenario A** (low traffic) vs **Scenario C** (high traffic); ages 30s/40s/50s, both genders.
 
 ---
 
@@ -68,25 +61,20 @@ python analysis/03_driving_behavior.py
 
 ## Methods
 
-Repeated-measures aggregation to per-driver means before group statistics ·
-Welch's *t*-test · two-sample Kolmogorov–Smirnov test · Index of Cognitive
-Activity (ICA = |Δ pupil diameter|) · 2-D kernel-density gaze maps · distance-binned
-speed profiles · acceleration derived from telemetry with sampling-rate guards.
+Repeated-measures aggregation to per-driver means before group statistics · Welch's *t*-test · two-sample Kolmogorov–Smirnov test · Index of Cognitive Activity (ICA = |Δ pupil diameter|) · 2-D kernel-density gaze maps · distance-binned speed profiles.
 
 ## Repository layout
 
 ```
 analysis/    Pipeline (config + 01–03)
-results/     Derived tables (workload, tests, gaze concentration, speed profile, driving style)
+results/     Derived tables (workload, tests, gaze concentration, speed profile)
 figures/     Publication-style charts (01–07)
 ```
 
 ## Data availability
 
-Raw eye-tracking and telemetry files are **not committed** (human-subjects data).
-See [DATA.md](DATA.md). The pipeline reads from `$DATA_DIR`.
+Raw eye-tracking and telemetry files are **not committed** (human-subjects data). See [DATA.md](DATA.md). The pipeline reads from `$DATA_DIR`.
 
 ## License
 
-Code under the [MIT License](LICENSE). Derived results & figures shared for
-academic / portfolio review.
+Code under the [MIT License](LICENSE). Derived results & figures shared for professional / academic review.
